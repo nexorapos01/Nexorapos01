@@ -1,19 +1,27 @@
-# Nexora — GitHub Pages (Free Hosting)
+# Nexora — GitHub Pages پر مفت ویب سائٹ
 
-یہ فولڈر GitHub Pages پر مفت static website کے طور پر publish کرنے کے لیے تیار کیا گیا ہے۔
+یہ project GitHub Pages کے لیے static export اور GitHub Actions workflow کے ساتھ تیار ہے۔
 
-## GitHub پر upload کرنے کا طریقہ (موبائل سے بھی)
+## GitHub پر لگانے کا طریقہ
 
-1. GitHub پر نیا repository بنائیں، مثلاً `nexora-pos`۔ اسے **Public** رکھیں تاکہ GitHub Free پر Pages استعمال ہو سکے۔
-2. اس ZIP کے اندر `saas-pos-prototype` فولڈر کھولیں۔ اس فولڈر کے اندر موجود تمام فائلیں اور `.github` فولڈر repository کے root میں upload کریں۔
-3. GitHub repository میں **Settings → Pages** کھولیں۔
-4. **Build and deployment → Source** میں **GitHub Actions** منتخب کریں۔
-5. **Actions** tab میں `Deploy Nexora to GitHub Pages` workflow چلنے دیں۔ پہلی deployment مکمل ہونے پر URL Actions/Pages میں دکھ جائے گا۔
+1. ZIP فائل اپنے موبائل یا کمپیوٹر میں **Extract** کریں۔
+2. GitHub میں نیا repository بنائیں، مثلاً `nexora-pos`۔ GitHub Free پر Pages کے لیے اسے Public رکھیں۔
+3. Extract کیے گئے فولڈر کے اندر موجود تمام فائلیں اور فولڈرز repository کے بالکل root میں upload کریں۔ خاص طور پر `.github` فولڈر بھی upload ہونا چاہیے۔ `app`، `public`، `package.json` وغیرہ براہِ راست root میں ہوں۔
+4. Repository میں **Settings → Pages** کھولیں۔
+5. **Build and deployment → Source** میں **GitHub Actions** منتخب کریں۔
+6. **Actions** tab کھولیں۔ `Deploy Nexora to GitHub Pages` workflow خود چل جائے گا؛ ضرورت ہو تو **Run workflow** دبائیں۔
+7. Build اور deploy کامیاب ہونے کے بعد **Settings → Pages** یا Actions deployment میں اپنی ویب سائٹ کا URL کھولیں۔
 
-عام project repository کا URL عموماً `https://USERNAME.github.io/REPOSITORY/` ہوگا۔ اگر repository کا نام `USERNAME.github.io` ہو تو URL `https://USERNAME.github.io/` ہوگا۔
+## ویب سائٹ کا URL
 
-## اہم
+- عام repository، مثلاً `nexora-pos`: `https://YOUR-USERNAME.github.io/nexora-pos/`
+- اگر repository کا نام عین `YOUR-USERNAME.github.io` ہو تو: `https://YOUR-USERNAME.github.io/`
 
-- یہ frontend demo ہے؛ local browser storage استعمال کرتا ہے۔
-- GitHub Pages static hosting ہے، اس سے خودبخود cloud database، حقیقی login، multi-device sync، payment gateway یا subscription billing نہیں ملتی۔
-- اپنے کاروبار کا حقیقی/حساس ڈیٹا اس demo میں محفوظ نہ کریں۔
+Workflow repository کے نام کے مطابق base path خود ترتیب دیتا ہے۔
+
+## ضروری وضاحت
+
+- یہ Nexora کا frontend/demo ہے؛ ڈیٹا اسی browser/device کی Local Storage میں محفوظ ہوتا ہے۔
+- GitHub Pages صرف static hosting ہے۔ اس سے حقیقی cloud database، login/authentication، مختلف devices کے درمیان sync، online payments یا subscription billing فعال نہیں ہوتے۔
+- حقیقی کاروباری یا حساس ڈیٹا اس demo میں محفوظ نہ کریں۔
+- ہر نئی تبدیلی GitHub پر push/upload کرنے کے بعد Actions دوبارہ build اور deploy کرے گا۔
